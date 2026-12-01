@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "SmsMessage": {
+      "title": "SmsMessage",
+      "description": "A captured SMS message mirrored from the Android SMS Retriever API to Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID of the device owner."
+        },
+        "message": {
+          "type": "string",
+          "description": "Full SMS message text body."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned Firestore timestamp (submitted as FieldValue.serverTimestamp())."
+        },
+        "receivedAt": {
+          "type": "string",
+          "description": "Human-readable date and time string formatted when the SMS was received."
+        }
+      },
+      "required": ["userId", "message", "timestamp", "receivedAt"]
+    }
+  },
+  "firestore": {
+    "/sms_messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/SmsMessage"
+      },
+      "description": "Collection of mirrored SMS messages scoped to the authenticated user."
+    }
+  }
+}

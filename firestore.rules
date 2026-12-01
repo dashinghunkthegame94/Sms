@@ -1,0 +1,65 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 128 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidSmsMessage(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.message is string &&
+             data.message.size() >= 1 &&
+             data.message.size() <= 5000 &&
+             data.receivedAt is string &&
+             data.receivedAt.size() >= 1 &&
+             data.receivedAt.size() <= 100 &&
+             data.timestamp is timestamp &&
+             data.timestamp <= request.time;
+    }
+
+    match /sms_messages/{messageId} {
+      allow get: if isSignedIn() &&
+                    isValidId(messageId) &&
+                    existing().userId == request.auth.uid;
+
+      allow list: if isSignedIn() &&
+                     existing().userId == request.auth.uid;
+
+      allow create: if isSignedIn() &&
+                       isValidId(messageId) &&
+                       incoming().keys().hasAll(['userId', 'message', 'timestamp', 'receivedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'message', 'timestamp', 'receivedAt']) &&
+                       isValidSmsMessage(incoming());
+
+      allow update: if false;
+
+      allow delete: if isSignedIn() &&
+                       isValidId(messageId) &&
+                       existing().userId == request.auth.uid;
+    }
+  }
+}

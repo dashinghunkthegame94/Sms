@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmsMirror" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sms_primary</item>
+        <item name="colorOnPrimary">@color/sms_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sms_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sms_on_primary_container</item>
+        <item name="android:colorBackground">@color/sms_background</item>
+        <item name="colorSurface">@color/sms_surface</item>
+        <item name="colorSurfaceVariant">@color/sms_surface_variant</item>
+        <item name="colorOutline">@color/sms_outline</item>
+        <item name="colorOnSurface">@color/sms_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/sms_text_secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

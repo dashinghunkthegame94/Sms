@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SMS Mirror</string>
+    <string name="app_subtitle">Live SMS Retriever to Firestore Bridge</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Connect Your Mirror Account</string>
+    <string name="auth_description">Sign in with Google so incoming SMS messages captured via SMS Retriever are securely stored in your private Firestore collection and synced to your website.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_signed_in_as">Signed in as %1$s</string>
+    <string name="auth_privacy_note">Zero SMS permissions required. Only messages tagged with your app hash are captured.</string>
+
+    <!-- Listener Controls & Status -->
+    <string name="listener_section_title">Listener Status</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_error">Error</string>
+    <string name="status_detail_listening">Active in background • Auto-restarts every 4 min (cycles: %1$d)</string>
+    <string name="status_detail_stopped">Tap Start Listening to activate foreground SMS monitoring.</string>
+    <string name="status_detail_error">Error: %1$s</string>
+    <string name="btn_start_listening">Start Listening</string>
+    <string name="btn_stop_listening">Stop Listening</string>
+
+    <!-- Foreground Notification -->
+    <string name="notification_channel_name">SMS Mirror Listener</string>
+    <string name="notification_channel_description">Keeps the Google SMS Retriever active in the background.</string>
+    <string name="notification_title">SMS Mirror</string>
+    <string name="notification_text">SMS Listener is active</string>
+    <string name="notification_action_stop">Stop</string>
+
+    <!-- Diagnostics & App Hash Helper -->
+    <string name="helper_card_title">Setup &amp; App Hash Helper</string>
+    <string name="helper_card_subtitle">SMS Retriever hash &amp; Firestore status</string>
+    <string name="helper_hash_label">11-Character SMS Retriever Hash</string>
+    <string name="helper_hash_unavailable">Unavailable</string>
+    <string name="helper_copy_hash">Copy Hash</string>
+    <string name="helper_hash_copied">App hash copied to clipboard</string>
+    <string name="helper_sms_format_label">Required Incoming SMS Format</string>
+    <string name="helper_sms_format_example">&lt;#&gt; Your verification code is 123456\n%1$s</string>
+    <string name="helper_firebase_status_label">Firestore Sync Target</string>
+    <string name="helper_firebase_status_value">Collection: sms_messages • Authenticated &amp; Ready</string>
+    <string name="helper_firebase_uid_label">Your Website Query UID</string>
+    <string name="helper_copy_uid">Copy UID</string>
+    <string name="helper_uid_copied">User ID copied to clipboard</string>
+
+    <!-- Last Received Message -->
+    <string name="last_message_section_title">Last Received Message</string>
+    <string name="last_message_empty">No SMS received in this session yet. Send a test SMS ending with your app hash while listening is active.</string>
+    <string name="last_message_received_at">Received: %1$s</string>
+    <string name="sync_badge_syncing">Syncing to Firestore…</string>
+    <string name="sync_badge_synced">Synced to Firestore</string>
+    <string name="sync_badge_failed">Sync failed: %1$s</string>
+
+    <!-- Recent Sync History -->
+    <string name="history_section_title">Recent Sync History</string>
+    <string name="history_empty_title">No mirrored messages yet</string>
+    <string name="history_empty_subtitle">Captured SMS messages written to sms_messages will appear here in real time.</string>
+    <string name="history_loading">Loading synced messages…</string>
+    <string name="history_error">Unable to load history: %1$s</string>
+
+    <!-- Permissions & Content Descriptions -->
+    <string name="permission_notifications_denied">Notification permission denied. Listener started, but the status notification may be hidden.</string>
+    <string name="cd_app_icon">SMS Mirror logo</string>
+    <string name="cd_status_indicator">Service status indicator</string>
+    <string name="cd_expand_helper">Toggle setup and app hash helper</string>
+    <string name="cd_copy_hash">Copy SMS Retriever app hash</string>
+    <string name="cd_copy_uid">Copy user ID</string>
+    <string name="cd_last_sms_icon">Last received SMS icon</string>
+    <string name="cd_cloud_synced">Synced to Firebase Firestore</string>
+    <string name="cd_sign_out">Sign out of Google account</string>
+</resources>

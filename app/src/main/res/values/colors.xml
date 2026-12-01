@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sms_primary">#1D4ED8</color>
+    <color name="sms_on_primary">#FFFFFF</color>
+    <color name="sms_primary_container">#DBEAFE</color>
+    <color name="sms_on_primary_container">#1E3A8A</color>
+
+    <color name="sms_background">#F8FAFC</color>
+    <color name="sms_surface">#FFFFFF</color>
+    <color name="sms_surface_variant">#F1F5F9</color>
+    <color name="sms_outline">#CBD5E1</color>
+
+    <color name="sms_text_primary">#0F172A</color>
+    <color name="sms_text_secondary">#475569</color>
+    <color name="sms_text_muted">#64748B</color>
+
+    <color name="sms_status_listening_bg">#ECFDF5</color>
+    <color name="sms_status_listening_fg">#047857</color>
+    <color name="sms_status_listening_dot">#10B981</color>
+
+    <color name="sms_status_stopped_bg">#F1F5F9</color>
+    <color name="sms_status_stopped_fg">#475569</color>
+    <color name="sms_status_stopped_dot">#94A3B8</color>
+
+    <color name="sms_status_error_bg">#FEF2F2</color>
+    <color name="sms_status_error_fg">#B91C1C</color>
+    <color name="sms_status_error_dot">#EF4444</color>
+
+    <color name="sms_stop_button_stroke">#EF4444</color>
+    <color name="sms_stop_button_text">#DC2626</color>
+</resources>

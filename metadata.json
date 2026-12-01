@@ -1,0 +1,6 @@
+{
+  "name": "SMS Mirror",
+  "description": "Continuous SMS Retriever foreground listener that syncs incoming SMS messages to Firebase Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
